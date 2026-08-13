@@ -1,0 +1,353 @@
+{{ 'purelane.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'purelane.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign prod_1 = section.settings.product_1
+  assign prod_2 = section.settings.product_2
+  assign prod_3 = section.settings.product_3
+
+  assign price_1 = prod_1.price | default: 20000 | money_without_trailing_zeros
+  assign compare_1 = prod_1.compare_at_price | default: 29900 | money_without_trailing_zeros
+
+  if prod_1 and prod_2
+    assign price_2_sum = prod_1.price | plus: prod_2.price
+    assign price_2 = price_2_sum | times: 0.7 | money_without_trailing_zeros
+    assign compare_2 = price_2_sum | money_without_trailing_zeros
+  else
+    assign price_2 = '₹349'
+    assign compare_2 = '₹598'
+  endif
+
+  if prod_1 and prod_2 and prod_3
+    assign price_3_sum = prod_1.price | plus: prod_2.price | plus: prod_3.price
+    assign price_3 = price_3_sum | times: 0.6 | money_without_trailing_zeros
+    assign compare_3 = price_3_sum | money_without_trailing_zeros
+  else
+    assign price_3 = '₹499'
+    assign compare_3 = '₹897'
+  endif
+-%}
+
+<section id="purelane-hero-{{ section.id }}" class="purelane-section purelane-hero-section" data-scene="1">
+  <div class="hero-grid">
+
+    <!-- Desktop Sidebar Badges -->
+    <div class="badges glass-2" aria-label="Product guarantees">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <div class="badge" {{ block.shopify_attributes }}>
+            <span class="bi">
+              {%- case block.settings.icon -%}
+                {%- when 'shield' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6.2c0 4.3 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.5 7.5-8.8V6L12 3Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+                {%- when 'prohibit' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M6.4 17.6 17.6 6.4"/></svg>
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+              {%- endcase -%}
+            </span>
+            <span>{{ block.settings.line_1 }}<br>{{ block.settings.line_2 }}</span>
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="badge">
+          <span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg></span>
+          <span>Plant<br>powered</span>
+        </div>
+        <div class="badge">
+          <span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6.2c0 4.3 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.5 7.5-8.8V6L12 3Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg></span>
+          <span>Safe for<br>kids &amp; pets</span>
+        </div>
+        <div class="badge">
+          <span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M6.4 17.6 17.6 6.4"/></svg></span>
+          <span>Zero harsh<br>chemicals</span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Hero Main Copy -->
+    <div class="hero-copy">
+      <h1 class="d1 rv in">
+        {{ section.settings.heading_line_1 | default: 'Clean' }}<br>
+        {{ section.settings.heading_line_2 | default: 'That' }}<br>
+        <span class="lime">{{ section.settings.heading_accent | default: 'Lasts' }}</span>
+      </h1>
+
+      <div class="rule rv rv-d1">
+        <i></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+        <i></i>
+      </div>
+
+      <p class="lede rv rv-d2">
+        {{ section.settings.subheading | default: 'Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it.' }}
+      </p>
+
+      <div class="hero-cta rv rv-d3">
+        {%- if section.settings.button_1_label != blank -%}
+          <a class="btn btn-primary" href="{{ section.settings.button_1_url | default: '#shop' }}">
+            {{ section.settings.button_1_label }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.button_2_label != blank -%}
+          <a class="btn btn-ghost" href="{{ section.settings.button_2_url | default: '#how' }}">
+            {{ section.settings.button_2_label }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <!-- Mobile Badge Strip -->
+      <div class="badgestrip rv rv-d4">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks limit: 3 -%}
+            <div class="glass-2">
+              <span>{{ block.settings.line_1 }} {{ block.settings.line_2 }}</span>
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="glass-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+            Plant powered
+          </div>
+          <div class="glass-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6.2c0 4.3 3.1 7.6 7.5 8.8 4.4-1.2 7.5-4.5 7.5-8.8V6L12 3Z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+            Kids &amp; pet safe
+          </div>
+          <div class="glass-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M6.4 17.6 17.6 6.4"/></svg>
+            Zero harsh chem
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Product Composition Stage -->
+    <div class="hero-prod" id="heroProd-{{ section.id }}">
+      <div class="hstage">
+
+        <!-- Slide 1: Single Bottle -->
+        <div class="hslide hs1 on" data-n="1">
+          {%- if section.settings.image_override != blank -%}
+            {{ section.settings.image_override | image_url: width: 600 | image_tag: loading: 'eager', class: 'hp a d1', alt: section.settings.heading_line_1 }}
+          {%- else -%}
+            <span class="hp p-kbtl a d1" role="img" aria-label="Purelane foaming kitchen cleaner spray bottle"></span>
+          {%- endif -%}
+          <div class="glass-2 ptag">
+            <span class="lbl">{{ section.settings.slide_1_label | default: 'Single bottle' }}</span>
+            <span class="val">
+              <strong>{{ price_1 }}</strong>
+              <s>{{ compare_1 }}</s>
+            </span>
+            <span class="cut">{{ section.settings.slide_1_tag | default: '33% off' }}</span>
+          </div>
+        </div>
+
+        <!-- Slide 2: Two Products -->
+        <div class="hslide hs2" data-n="2">
+          <span class="hp p-tbtl a d1" role="img" aria-label="Purelane tap cleaner spray bottle"></span>
+          <span class="hp p-kbtl b d2" role="img" aria-label="Purelane foaming kitchen cleaner spray bottle"></span>
+          <div class="glass-2 ptag">
+            <span class="lbl">{{ section.settings.slide_2_label | default: 'Any 2 products' }}</span>
+            <span class="val">
+              <strong>{{ price_2 }}</strong>
+              <s>{{ compare_2 }}</s>
+            </span>
+            <span class="cut">{{ section.settings.slide_2_tag | default: 'Save ₹249' }}</span>
+          </div>
+        </div>
+
+        <!-- Slide 3: Three Products -->
+        <div class="hslide hs3" data-n="3">
+          <span class="hp p-tbtl a d1" role="img" aria-label="Purelane tap cleaner spray bottle"></span>
+          <span class="hp p-mbtl b d2" role="img" aria-label="Purelane copper cleaner pump bottle"></span>
+          <span class="hp p-kbtl c d3" role="img" aria-label="Purelane foaming kitchen cleaner spray bottle"></span>
+          <div class="glass-2 ptag">
+            <span class="lbl">{{ section.settings.slide_3_label | default: 'Any 3 products' }}</span>
+            <span class="val">
+              <strong>{{ price_3 }}</strong>
+              <s>{{ compare_3 }}</s>
+            </span>
+            <span class="cut">{{ section.settings.slide_3_tag | default: 'Save ₹398' }}</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Stage Dots Controls -->
+      <div class="hdots">
+        <button type="button" class="on" aria-label="Show 1 product" aria-selected="true"></button>
+        <button type="button" class="" aria-label="Show 2 products" aria-selected="false"></button>
+        <button type="button" class="" aria-label="Show 3 products" aria-selected="false"></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane Hero",
+  "tag": "section",
+  "class": "purelane-hero-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "Heading Line 1",
+      "default": "Clean"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "Heading Line 2",
+      "default": "That"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading Accent Word",
+      "default": "Lasts"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading / Lede",
+      "default": "Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it."
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "Primary Button Label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_1_url",
+      "label": "Primary Button URL"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Secondary Button Label",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "button_2_url",
+      "label": "Secondary Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Product Compositions Data"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Featured Product 1"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Featured Product 2"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Featured Product 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_override",
+      "label": "Hero Image Override (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "slide_1_label",
+      "label": "Slide 1 Label",
+      "default": "Single bottle"
+    },
+    {
+      "type": "text",
+      "id": "slide_1_tag",
+      "label": "Slide 1 Discount Tag",
+      "default": "33% off"
+    },
+    {
+      "type": "text",
+      "id": "slide_2_label",
+      "label": "Slide 2 Label",
+      "default": "Any 2 products"
+    },
+    {
+      "type": "text",
+      "id": "slide_2_tag",
+      "label": "Slide 2 Discount Tag",
+      "default": "Save ₹249"
+    },
+    {
+      "type": "text",
+      "id": "slide_3_label",
+      "label": "Slide 3 Label",
+      "default": "Any 3 products"
+    },
+    {
+      "type": "text",
+      "id": "slide_3_tag",
+      "label": "Slide 3 Discount Tag",
+      "default": "Save ₹398"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Guarantee Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "prohibit", "label": "Prohibit / Chemical free" }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "text",
+          "id": "line_1",
+          "label": "Text Line 1",
+          "default": "Plant"
+        },
+        {
+          "type": "text",
+          "id": "line_2",
+          "label": "Text Line 2",
+          "default": "powered"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Hero",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": { "icon": "leaf", "line_1": "Plant", "line_2": "powered" }
+        },
+        {
+          "type": "badge",
+          "settings": { "icon": "shield", "line_1": "Safe for", "line_2": "kids & pets" }
+        },
+        {
+          "type": "badge",
+          "settings": { "icon": "prohibit", "line_1": "Zero harsh", "line_2": "chemicals" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
