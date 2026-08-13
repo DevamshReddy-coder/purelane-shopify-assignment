@@ -1,0 +1,86 @@
+{%- comment -%}
+  Renders a reusable Purelane Product Card.
+
+  Accepts:
+  - product: {Object} Shopify Product Liquid object
+  - badge_text: {String} Optional custom badge text (e.g., "Best seller", "Top rated", "New")
+  - fallback_image_class: {String} CSS class for fallback bottle graphic (e.g., "p-tap", "p-kitchen")
+  - custom_class: {String} Additional wrapper CSS classes
+  - lazy_load: {Boolean} Whether to lazy load the image (default: true)
+
+  Usage:
+  {% render 'purelane-product-card', product: product, badge_text: 'Best seller' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign is_sold_out = false
+  if product.available == false
+    assign is_sold_out = true
+  endif
+
+  assign card_badge = badge_text
+  if is_sold_out
+    assign card_badge = 'Sold out'
+  endif
+
+  assign lazy_loading = 'lazy'
+  if lazy_load == false
+    assign lazy_loading = 'eager'
+  endif
+-%}
+
+<article class="glass purelane-product-card {{ custom_class }}">
+  <div class="shot">
+    {%- if card_badge != blank -%}
+      <span class="pill{% if is_sold_out %} pill-soldout{% endif %}">{{ card_badge }}</span>
+    {%- endif -%}
+
+    {%- if product and product.featured_image -%}
+      {{ product.featured_image | image_url: width: 400 | image_tag: 
+        loading: lazy_loading, 
+        class: 'shopify-pimg', 
+        alt: product.featured_image.alt | default: product.title | escape,
+        widths: '150, 250, 400',
+        sizes: '(min-width: 860px) 25vw, 45vw'
+      }}
+    {%- else -%}
+      {%- assign bg_class = fallback_image_class | default: 'p-tap' -%}
+      <span class="pimg {{ bg_class }}" role="img" aria-label="{{ product.title | default: 'Purelane Product' | escape }}"></span>
+    {%- endif -%}
+  </div>
+
+  <h4>
+    {%- if product -%}
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    {%- else -%}
+      Tap cleaner &amp; limescale remover
+    {%- endif -%}
+  </h4>
+
+  <div class="rate" aria-label="Rating 4.8 out of 5 stars">
+    <b>★ 4.8</b> · 237 reviews
+  </div>
+
+  {%- if product -%}
+    {% render 'purelane-price', product: product %}
+  {%- else -%}
+    <div class="pr">
+      <strong>₹200</strong><s>₹299</s><em>33% off</em>
+    </div>
+  {%- endif -%}
+
+  {%- if is_sold_out -%}
+    <button class="btn btn-ghost btn-sm" disabled style="opacity: 0.6; cursor: not-allowed;">
+      Sold out
+    </button>
+  {%- else -%}
+    {%- if product -%}
+      <form method="post" action="/cart/add" class="purelane-atc-form" style="width: 100%;">
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="btn btn-ghost btn-sm">Add to cart</button>
+      </form>
+    {%- else -%}
+      <button type="button" class="btn btn-ghost btn-sm">Add to cart</button>
+    {%- endif -%}
+  {%- endif -%}
+</article>
