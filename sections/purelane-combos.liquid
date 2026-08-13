@@ -1,0 +1,369 @@
+{{ 'purelane.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'purelane.js' | asset_url }}" defer></script>
+
+<section id="combos" class="purelane-section purelane-combos-section sec" data-scene="3">
+  <div class="wrap">
+    
+    <div class="panel-head rv">
+      {%- if section.settings.kicker != blank -%}
+        <span class="kicker">{{ section.settings.kicker }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      <div class="rule">
+        <i></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg>
+        <i></i>
+      </div>
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="lede" style="margin:14px auto 0">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="comborail rv">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <article class="glass combo{% if block.settings.is_hero %} hero-combo{% endif %}" {{ block.shopify_attributes }}>
+            <div class="tray">
+              {%- if block.settings.save_badge != blank -%}
+                <span class="save">{{ block.settings.save_badge }}</span>
+              {%- endif -%}
+
+              {%- if block.settings.flag_tag != blank -%}
+                <span class="flag">{{ block.settings.flag_tag }}</span>
+              {%- endif -%}
+
+              <div class="stack">
+                {%- if block.settings.product_1 != blank -%}
+                  <span class="it">
+                    {{ block.settings.product_1.featured_image | image_url: width: 150 | image_tag: loading: 'lazy', alt: block.settings.product_1.title }}
+                    <span>{{ block.settings.item_1_label | default: block.settings.product_1.title }}</span>
+                  </span>
+                {%- else -%}
+                  <span class="it">
+                    <span class="pimg {{ block.settings.item_1_class | default: 'p-kitchen' }}" role="img"></span>
+                    <span>{{ block.settings.item_1_label | default: 'Cuts grease instantly' }}</span>
+                  </span>
+                {%- endif -%}
+
+                <span class="plus" aria-hidden="true">+</span>
+
+                {%- if block.settings.product_2 != blank -%}
+                  <span class="it">
+                    {{ block.settings.product_2.featured_image | image_url: width: 150 | image_tag: loading: 'lazy', alt: block.settings.product_2.title }}
+                    <span>{{ block.settings.item_2_label | default: block.settings.product_2.title }}</span>
+                  </span>
+                {%- else -%}
+                  <span class="it">
+                    {%- if block.settings.item_2_class == 'tile' -%}
+                      <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6.5 3.5-11 8-12.5C20 15 16.5 20 12 21Z"/><path d="M12 21C12 14.5 8.5 10 4 8.5 4 15 7.5 20 12 21Z"/></svg></span>
+                    {%- else -%}
+                      <span class="pimg {{ block.settings.item_2_class | default: 'p-dish' }}" role="img"></span>
+                    {%- endif -%}
+                    <span>{{ block.settings.item_2_label | default: 'Squeaky clean dishes' }}</span>
+                  </span>
+                {%- endif -%}
+
+                <span class="plus" aria-hidden="true">+</span>
+
+                {%- if block.settings.product_3 != blank -%}
+                  <span class="it">
+                    {{ block.settings.product_3.featured_image | image_url: width: 150 | image_tag: loading: 'lazy', alt: block.settings.product_3.title }}
+                    <span>{{ block.settings.item_3_label | default: block.settings.product_3.title }}</span>
+                  </span>
+                {%- else -%}
+                  <span class="it">
+                    <span class="pimg {{ block.settings.item_3_class | default: 'p-tap' }}" role="img"></span>
+                    <span>{{ block.settings.item_3_label | default: 'Melts hard water stains' }}</span>
+                  </span>
+                {%- endif -%}
+              </div>
+            </div>
+
+            <div class="body">
+              <h3>{{ block.settings.title }}</h3>
+              <div class="cnt">{{ block.settings.item_count }}</div>
+              <p class="inc">{{ block.settings.includes_text }}</p>
+
+              <div class="prow">
+                <strong>{{ block.settings.price }}</strong>
+                {%- if block.settings.compare_price != blank -%}
+                  <s>{{ block.settings.compare_price }}</s>
+                {%- endif -%}
+                {%- if block.settings.discount_tag != blank -%}
+                  <em>{{ block.settings.discount_tag }}</em>
+                {%- endif -%}
+              </div>
+
+              <div class="fine">{{ block.settings.fine_print | default: 'Inclusive of all taxes · COD available' }}</div>
+
+              <a class="btn {% if block.settings.is_hero %}btn-primary{% else %}btn-ghost{% endif %}" href="{{ block.settings.button_url | default: '#bundles' }}">
+                {{ block.settings.button_label | default: 'Shop bundle' }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Fallback Combo Cards matching Prototype -->
+        <article class="glass combo">
+          <div class="tray">
+            <span class="save">You save ₹398</span>
+            <span class="flag">Most popular</span>
+            <div class="stack">
+              <span class="it"><span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span><span>Cuts grease instantly</span></span>
+              <span class="plus" aria-hidden="true">+</span>
+              <span class="it"><span class="pimg p-dish" role="img" aria-label="Purelane organic dishwash liquid gel"></span><span>Squeaky clean dishes</span></span>
+              <span class="plus" aria-hidden="true">+</span>
+              <span class="it"><span class="pimg p-tap" role="img" aria-label="Purelane tap cleaner and limescale remover"></span><span>Melts hard water stains</span></span>
+            </div>
+          </div>
+          <div class="body">
+            <h3>Kitchen essentials</h3>
+            <div class="cnt">3 products</div>
+            <p class="inc">Includes: Foaming Kitchen Cleaner, Dishwash Gel &amp; Tap Cleaner. Everything for a sparkling kitchen, no need to pick separately.</p>
+            <div class="prow"><strong>₹499</strong><s>₹897</s><em>Save ₹398</em></div>
+            <div class="fine">Inclusive of all taxes &middot; COD available</div>
+            <a class="btn btn-ghost" href="#bundles">Shop bundle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="glass combo hero-combo">
+          <div class="tray">
+            <span class="save">Biggest saving</span>
+            <span class="flag">Best value</span>
+            <div class="stack">
+              <span class="it"><span class="pimg p-kitchen" role="img" aria-label="Purelane foaming kitchen cleaner"></span><span>Cuts grease instantly</span></span>
+              <span class="plus" aria-hidden="true">+</span>
+              <span class="it"><span class="pimg p-floor" role="img" aria-label="Purelane natural herbal floor cleaner"></span><span>Kills 99.9% germs</span></span>
+              <span class="plus" aria-hidden="true">+</span>
+              <span class="it"><span class="pimg p-handwash" role="img" aria-label="Purelane gentle hydrating liquid handwash"></span><span>Gentle hydration for hands</span></span>
+            </div>
+          </div>
+          <div class="body">
+            <h3>Complete home bundle</h3>
+            <div class="cnt">5 products</div>
+            <p class="inc">Includes: Kitchen Cleaner, Laundry Detergent, Floor Cleaner, Toilet Cleaner &amp; Handwash. Our biggest saving box.</p>
+            <div class="prow"><strong>₹799</strong><s>₹1,495</s><em>Save ₹696</em></div>
+            <div class="fine">Inclusive of all taxes &middot; COD available</div>
+            <a class="btn btn-primary" href="#bundles">Shop bundle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      {%- endif -%}
+    </div>
+
+    <div class="swipecue" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+      Swipe for more combos
+    </div>
+
+    {%- if section.settings.rail_note != blank -%}
+      <p class="railnote">{{ section.settings.rail_note }}</p>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane Combos",
+  "tag": "section",
+  "class": "purelane-combos-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Text",
+      "default": "Pre-built to save you money"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Best selling combos"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Swipe through the boxes people order most. Each one is already priced below buying the same products on their own."
+    },
+    {
+      "type": "text",
+      "id": "rail_note",
+      "label": "Bottom Rail Note",
+      "default": "Tapping \"Shop bundle\" opens the bundle picker with these products already added. You can still swap anything before you pay."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "combo_card",
+      "name": "Combo Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Bundle Title",
+          "default": "Kitchen essentials"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_hero",
+          "label": "Featured / Best Value (Gold border)",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "save_badge",
+          "label": "Top Save Badge",
+          "default": "You save ₹398"
+        },
+        {
+          "type": "text",
+          "id": "flag_tag",
+          "label": "Flag Tag",
+          "default": "Most popular"
+        },
+        {
+          "type": "text",
+          "id": "item_count",
+          "label": "Product Count Subtitle",
+          "default": "3 products"
+        },
+        {
+          "type": "textarea",
+          "id": "includes_text",
+          "label": "Includes Description",
+          "default": "Includes: Foaming Kitchen Cleaner, Dishwash Gel & Tap Cleaner. Everything for a sparkling kitchen, no need to pick separately."
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "₹499"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Compare Price",
+          "default": "₹897"
+        },
+        {
+          "type": "text",
+          "id": "discount_tag",
+          "label": "Discount Tag",
+          "default": "Save ₹398"
+        },
+        {
+          "type": "text",
+          "id": "fine_print",
+          "label": "Fine Print",
+          "default": "Inclusive of all taxes · COD available"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Shop bundle"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button Link"
+        },
+        {
+          "type": "header",
+          "content": "Stacked Products Data"
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1 Object"
+        },
+        {
+          "type": "text",
+          "id": "item_1_class",
+          "label": "Item 1 Fallback Image Class",
+          "default": "p-kitchen"
+        },
+        {
+          "type": "text",
+          "id": "item_1_label",
+          "label": "Item 1 Caption",
+          "default": "Cuts grease instantly"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2 Object"
+        },
+        {
+          "type": "text",
+          "id": "item_2_class",
+          "label": "Item 2 Fallback Image Class",
+          "default": "p-dish"
+        },
+        {
+          "type": "text",
+          "id": "item_2_label",
+          "label": "Item 2 Caption",
+          "default": "Squeaky clean dishes"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3 Object"
+        },
+        {
+          "type": "text",
+          "id": "item_3_class",
+          "label": "Item 3 Fallback Image Class",
+          "default": "p-tap"
+        },
+        {
+          "type": "text",
+          "id": "item_3_label",
+          "label": "Item 3 Caption",
+          "default": "Melts hard water stains"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Combos",
+      "blocks": [
+        {
+          "type": "combo_card",
+          "settings": {
+            "title": "Kitchen essentials",
+            "save_badge": "You save ₹398",
+            "flag_tag": "Most popular",
+            "item_count": "3 products",
+            "price": "₹499",
+            "compare_price": "₹897",
+            "discount_tag": "Save ₹398"
+          }
+        },
+        {
+          "type": "combo_card",
+          "settings": {
+            "title": "Complete home bundle",
+            "is_hero": true,
+            "save_badge": "Biggest saving",
+            "flag_tag": "Best value",
+            "item_count": "5 products",
+            "price": "₹799",
+            "compare_price": "₹1,495",
+            "discount_tag": "Save ₹696"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
