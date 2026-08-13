@@ -1,0 +1,270 @@
+{{ 'purelane.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'purelane.js' | asset_url }}" defer></script>
+
+<section id="bundles" class="purelane-section purelane-bundles-section sec" data-scene="3">
+  <div class="wrap">
+    
+    <div class="glass sec-pad rv" style="margin-bottom:16px">
+      <div class="panel-head" style="margin-bottom:0">
+        {%- if section.settings.kicker != blank -%}
+          <span class="kicker">{{ section.settings.kicker }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="d2" style="margin-top:12px">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.subheading != blank -%}
+          <p class="lede" style="margin:0 auto">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="tiers">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <article class="glass tier rv{% if block.settings.is_best %} best{% endif %}" {{ block.shopify_attributes }}>
+            {%- if block.settings.tag != blank -%}
+              <span class="tag">{{ block.settings.tag }}</span>
+            {%- endif -%}
+
+            <div class="tierpix{% if block.settings.quantity >= 5 %} five{% endif %}" aria-hidden="true">
+              {%- if block.settings.quantity == 2 -%}
+                <span class="pimg p-combo2" role="img"></span>
+              {%- elsif block.settings.quantity == 3 -%}
+                <span class="pimg p-kitchen" role="img"></span>
+                <span class="pimg p-tap" role="img"></span>
+                <span class="pimg p-dish" role="img"></span>
+              {%- else -%}
+                <span class="pimg p-kitchen" role="img"></span>
+                <span class="pimg p-tap" role="img"></span>
+                <span class="pimg p-floor" role="img"></span>
+                <span class="pimg p-toilet" role="img"></span>
+                <span class="pimg p-laundry" role="img"></span>
+              {%- endif -%}
+            </div>
+
+            <div class="qty">
+              {{ block.settings.quantity }}
+              <small>{{ block.settings.quantity_unit | default: 'Products' }}</small>
+            </div>
+
+            <div class="price">
+              {{ block.settings.price }}
+              {%- if block.settings.compare_price != blank -%}
+                <s>{{ block.settings.compare_price }}</s>
+              {%- endif -%}
+            </div>
+
+            {%- if block.settings.per_product_price != blank -%}
+              <p class="body-s" style="font-size:12px">{{ block.settings.per_product_price }}</p>
+            {%- endif -%}
+
+            {%- if block.settings.features != blank -%}
+              {%- assign feature_lines = block.settings.features | newline_to_br | split: '<br />' -%}
+              <ul>
+                {%- for line in feature_lines -%}
+                  {%- assign clean_line = line | strip -%}
+                  {%- if clean_line != blank -%}
+                    <li>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+                      {{ clean_line }}
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+            <a class="btn {% if block.settings.is_best %}btn-primary{% else %}btn-ghost{% endif %}" href="{{ block.settings.button_url | default: '#shop' }}">
+              {{ block.settings.button_label | default: 'Build this box' }}
+              {%- if block.settings.is_best -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+              {%- endif -%}
+            </a>
+          </article>
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Fallback Tiers matching Prototype -->
+        <article class="glass tier rv">
+          <span class="tag">Starter</span>
+          <div class="tierpix" aria-hidden="true"><span class="pimg p-combo2" role="img"></span></div>
+          <div class="qty">2<small>Products</small></div>
+          <div class="price">₹349 <s>₹598</s></div>
+          <p class="body-s" style="font-size:12px">Flat ₹174 per product</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Pick any two products</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Free shipping across India</li>
+          </ul>
+          <a class="btn btn-ghost" href="#shop">Build this box</a>
+        </article>
+
+        <article class="glass tier best rv rv-d2">
+          <span class="tag">Most popular</span>
+          <div class="tierpix" aria-hidden="true"><span class="pimg p-kitchen" role="img"></span><span class="pimg p-tap" role="img"></span><span class="pimg p-dish" role="img"></span></div>
+          <div class="qty">3<small>Products</small></div>
+          <div class="price">₹499 <s>₹897</s></div>
+          <p class="body-s" style="font-size:12px">Flat ₹166 per product</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Pick any three products</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Covers kitchen and laundry</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Free shipping across India</li>
+          </ul>
+          <a class="btn btn-primary" href="#shop">Build this box
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article class="glass tier rv rv-d3">
+          <span class="tag">Whole home</span>
+          <div class="tierpix five" aria-hidden="true"><span class="pimg p-kitchen" role="img"></span><span class="pimg p-tap" role="img"></span><span class="pimg p-floor" role="img"></span><span class="pimg p-toilet" role="img"></span><span class="pimg p-laundry" role="img"></span></div>
+          <div class="qty">5<small>Products</small></div>
+          <div class="price">₹799 <s>₹1495</s></div>
+          <p class="body-s" style="font-size:12px">Flat ₹160 per product</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Pick any five products</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Every room in one order</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>Free shipping across India</li>
+          </ul>
+          <a class="btn btn-ghost" href="#shop">Build this box</a>
+        </article>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane Bundles",
+  "tag": "section",
+  "class": "purelane-bundles-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Text",
+      "default": "Build your bundle"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "One box. Every room."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Mix and match across kitchen, laundry, home and skin. One flat price, no code needed, free shipping either way."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bundle_tier",
+      "name": "Bundle Tier Option",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tier Tag",
+          "default": "Starter"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_best",
+          "label": "Featured / Most Popular (Gold border)",
+          "default": false
+        },
+        {
+          "type": "number",
+          "id": "quantity",
+          "label": "Product Quantity",
+          "default": 2
+        },
+        {
+          "type": "text",
+          "id": "quantity_unit",
+          "label": "Quantity Unit Label",
+          "default": "Products"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "₹349"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Compare Price",
+          "default": "₹598"
+        },
+        {
+          "type": "text",
+          "id": "per_product_price",
+          "label": "Per Product Subtext",
+          "default": "Flat ₹174 per product"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Feature Bullet Points (1 per line)",
+          "default": "Pick any two products\nFree shipping across India"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Build this box"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Bundles",
+      "blocks": [
+        {
+          "type": "bundle_tier",
+          "settings": {
+            "tag": "Starter",
+            "quantity": 2,
+            "price": "₹349",
+            "compare_price": "₹598",
+            "per_product_price": "Flat ₹174 per product",
+            "features": "Pick any two products\nFree shipping across India"
+          }
+        },
+        {
+          "type": "bundle_tier",
+          "settings": {
+            "tag": "Most popular",
+            "is_best": true,
+            "quantity": 3,
+            "price": "₹499",
+            "compare_price": "₹897",
+            "per_product_price": "Flat ₹166 per product",
+            "features": "Pick any three products\nCovers kitchen and laundry\nFree shipping across India"
+          }
+        },
+        {
+          "type": "bundle_tier",
+          "settings": {
+            "tag": "Whole home",
+            "quantity": 5,
+            "price": "₹799",
+            "compare_price": "₹1495",
+            "per_product_price": "Flat ₹160 per product",
+            "features": "Pick any five products\nEvery room in one order\nFree shipping across India"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
